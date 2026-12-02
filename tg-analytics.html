@@ -1,0 +1,296 @@
+<!doctype html><html lang="ru"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Аналитика Telegram: канала и чата — Высшая Лига</title>
+<meta name="description" content="Как выгрузить данные из Telegram и получить SWOT-анализ канала и карту тем чата. Два готовых промпта для ИИ — скопируйте и применяйте.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Высшая Лига">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Аналитика Telegram: канала и чата — Высшая Лига">
+<meta property="og:description" content="Выгрузка данных из Telegram + два готовых промпта: SWOT-анализ канала и поиск тем в чате.">
+<link rel="icon" href="favicon.svg">
+<style>
+@font-face{font-family:'Cormorant Garamond';src:url('fonts/cormorant-600-cyr.woff2') format('woff2');font-weight:600;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Cormorant Garamond';src:url('fonts/cormorant-600-lat.woff2') format('woff2');font-weight:600;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Manrope';src:url('fonts/manrope-400-cyr.woff2') format('woff2');font-weight:400;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Manrope';src:url('fonts/manrope-400-lat.woff2') format('woff2');font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Manrope';src:url('fonts/manrope-500-cyr.woff2') format('woff2');font-weight:500;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Manrope';src:url('fonts/manrope-500-lat.woff2') format('woff2');font-weight:500;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Manrope';src:url('fonts/manrope-600-cyr.woff2') format('woff2');font-weight:600;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Manrope';src:url('fonts/manrope-600-lat.woff2') format('woff2');font-weight:600;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'JetBrains Mono';src:url('fonts/jetbrains-400-cyr.woff2') format('woff2');font-weight:400;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'JetBrains Mono';src:url('fonts/jetbrains-400-lat.woff2') format('woff2');font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'JetBrains Mono';src:url('fonts/jetbrains-500-cyr.woff2') format('woff2');font-weight:500;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'JetBrains Mono';src:url('fonts/jetbrains-500-lat.woff2') format('woff2');font-weight:500;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{
+  --graphite:#343331; --ink:#171819; --warm:#706B68; --bronze:#D5AC91; --milk:#EAE1D8;
+  --paper:#F4EEE7; --bronze-deep:#8E6A52; --line-l:rgba(23,24,25,.14);
+  --serif:"Cormorant Garamond","Times New Roman",serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace; --sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:960px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2{font-family:var(--serif);font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5.4vw,60px)}
+h2{font-size:clamp(28px,3.6vw,40px)}
+h3{font-family:var(--serif);font-weight:600;font-size:clamp(22px,2.6vw,28px);line-height:1.15;margin:0}
+p{margin:0}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--bronze-deep);display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:7px;height:7px;background:currentColor;box-shadow:0 0 10px currentColor;flex:none}
+:focus-visible{outline:2px solid var(--bronze-deep);outline-offset:3px}
+
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(23,24,25,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(234,225,216,.16)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:24px;height:68px}
+.logo{font:500 15px/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;text-decoration:none;color:var(--milk);white-space:nowrap}
+.back{font:500 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:rgba(234,225,216,.8)}
+.back:hover{color:var(--bronze)}
+
+.hero{background:linear-gradient(100deg,var(--ink) 0%,var(--graphite) 70%);color:var(--milk);padding-block:clamp(56px,8vw,96px)}
+.hero .eyebrow{color:var(--bronze)}
+.hero h1{margin-top:14px;max-width:16ch}
+.hero .lead{margin-top:22px;font-size:18px;line-height:1.65;max-width:56ch;color:rgba(234,225,216,.72)}
+
+.toc{padding-block:clamp(40px,6vw,64px) 0}
+.toc-sec{font:500 12px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--bronze-deep);margin:26px 0 12px}
+.toc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.toc-grid a{display:flex;gap:12px;align-items:baseline;text-decoration:none;padding:13px 16px;border:1px solid var(--line-l);background:#fff;font:500 14px/1.4 var(--sans);transition:border-color .2s,color .2s}
+.toc-grid a:hover{border-color:var(--bronze-deep);color:var(--bronze-deep)}
+.toc-grid b{font:500 12px/1.4 var(--mono);color:var(--bronze-deep);flex:none}
+@media(max-width:700px){.toc-grid{grid-template-columns:1fr}}
+
+.psec{padding-top:clamp(48px,7vw,80px)}
+.psec h2{margin-top:14px;max-width:20ch}
+.psec .lead{margin-top:16px;font-size:17px;line-height:1.65;max-width:60ch;color:var(--warm)}
+
+.prompt{padding-top:clamp(36px,5vw,52px)}
+.prompt h3{margin:10px 0 16px;max-width:24ch}
+.term{position:relative;background:rgba(23,24,25,.97);border:1px solid rgba(142,106,82,.45);box-shadow:0 18px 50px rgba(23,24,25,.14)}
+.term pre{margin:0;padding:22px 22px 24px;font:400 13.5px/1.75 var(--mono);color:var(--milk);white-space:pre-wrap;word-wrap:break-word;overflow-wrap:anywhere}
+.ph{color:var(--bronze)}
+.hd{color:var(--bronze);font-weight:500}
+.copy{position:absolute;top:0;right:0;font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--bronze);background:transparent;border:1px solid rgba(213,172,145,.45);border-top:0;border-right:0;padding:11px 16px;cursor:pointer;transition:background .2s,color .2s}
+.copy:hover{background:var(--bronze);color:var(--ink)}
+.copy.done{background:var(--bronze);color:var(--ink)}
+
+.final{margin-top:clamp(56px,8vw,96px);background:linear-gradient(100deg,var(--ink),var(--graphite));color:var(--milk);padding-block:clamp(48px,7vw,72px);text-align:center}
+.final h2{max-width:22ch;margin:14px auto 0}
+.final .lead{margin:18px auto 0;font-size:17px;line-height:1.65;max-width:52ch;color:rgba(234,225,216,.72)}
+.final .btn{display:inline-flex;margin-top:26px;font:600 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;padding:18px 26px;border:1px solid var(--bronze);background:var(--bronze);color:var(--ink)}
+.final .btn:hover{background:transparent;color:var(--bronze)}
+.final .eyebrow{justify-content:center;color:var(--bronze)}
+
+footer{background:var(--ink);border-top:1px solid rgba(234,225,216,.16);padding-block:36px;font-size:14px;color:rgba(234,225,216,.65)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between}
+footer b{letter-spacing:.3em;text-transform:uppercase;color:var(--milk);font-weight:500}
+footer a{text-underline-offset:3px}
+
+
+.step{padding-top:clamp(30px,4vw,44px);max-width:760px}
+.step h3{margin:10px 0 12px}
+.step-t{font-size:16px;line-height:1.65;color:var(--warm);max-width:60ch}
+.step figure{margin:18px 0 8px;border:1px solid var(--line-l);background:#fff}
+.step img{display:block;width:100%;height:auto}
+.attach{font:400 12.5px/1.6 var(--mono);color:var(--bronze-deep);margin:-6px 0 14px;max-width:64ch}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="index.html">Высшая Лига</a>
+    <a class="back" href="index.html">← На главную</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Лид-магнит · аналитика</p>
+    <h1>Аналитика Telegram: канала и чата</h1>
+    <p class="lead">Выгрузите историю из Telegram, приложите файл к диалогу с ИИ и получите SWOT-анализ канала или карту тем и болей чата. Два готовых промпта — скопируйте и применяйте.</p>
+  </div>
+</section>
+
+<nav class="wrap toc" aria-label="Содержание">
+  <p class="eyebrow">Содержание</p>
+<p class="toc-sec">Подготовка</p><div class="toc-grid">
+<a href="#intro"><b>→</b>Как получить данные из Telegram</a>
+</div>
+<p class="toc-sec">Аналитика канала</p><div class="toc-grid">
+<a href="#p1"><b>01</b>SWOT-анализ канала</a>
+</div>
+<p class="toc-sec">Аналитика чата</p><div class="toc-grid">
+<a href="#p2"><b>02</b>Поиск тем по переписке чата</a>
+</div>
+</nav>
+
+<main class="wrap">
+<section class="psec" id="intro">
+  <p class="eyebrow">Подготовка</p>
+  <h2>Как получить данные из Telegram</h2>
+  <p class="lead">Аналитика строится на выгрузке истории из Telegram Desktop. Путь одинаковый для канала и для чата — на выходе получится HTML-файл за выбранный период.</p>
+  <div class="step">
+  <p class="eyebrow">Шаг 1</p>
+  <h3>Откройте меню экспорта</h3>
+  <p class="step-t">Откройте канал или чат в Telegram Desktop. Нажмите «⋯» в правом верхнем углу и выберите «Экспорт истории чата».</p>
+  <figure><img src="img/tg-step-1.jpg" alt="Откройте меню экспорта" loading="lazy"></figure>
+</div>
+<div class="step">
+  <p class="eyebrow">Шаг 2</p>
+  <h3>Настройте выгрузку</h3>
+  <p class="step-t">Медиафайлы можно не включать — для анализа нужен только текст. Выберите период (например, последние 3–6 месяцев) и папку, затем нажмите «Экспортировать». Получите HTML-файл с историей.</p>
+  <figure><img src="img/tg-step-2.jpg" alt="Настройте выгрузку" loading="lazy"></figure>
+</div>
+<div class="step">
+  <p class="eyebrow">Шаг 3</p>
+  <h3>Загрузите файл в диалог с ИИ</h3>
+  <p class="step-t">Откройте диалог с ИИ (Claude, ChatGPT), приложите полученный HTML-файл и скопируйте промпт из нужного блока ниже. Для анализа канала дополнительно приложите скриншот профиля канала.</p>
+  
+</div>
+</section>
+
+<section class="psec" id="seci">
+  <p class="eyebrow">Раздел I</p>
+  <h2>Аналитика канала</h2>
+  <p class="lead">Полный разбор канала по выгрузке постов: SWOT, топ и провальные посты, карта тем и форматов, конкретные рекомендации по развитию.</p>
+</section>
+<article class="prompt" id="p1">
+  <p class="eyebrow">Промпт 01</p>
+  <h3>SWOT-анализ канала</h3>
+  <p class="attach">Приложите: HTML-выгрузку постов канала и скриншот профиля канала (описание, имя, число подписчиков).</p>
+  <div class="term">
+    <button class="copy" type="button" data-id="1">Скопировать</button>
+    <pre><span class="hd">#КОНТЕКСТ</span>
+Ты — опытный digital-аналитик, специализирующийся на Telegram и стратегиях контент-маркетинга. Твоя задача — провести объективный, беспристрастный и максимально полезный анализ телеграм-канала на основе:
+— Выкачанных постов канала (в формате выгрузки).
+— Скриншота профиля канала (описание, имя, количество подписчиков).
+— Формализованного шаблона аналитического отчёта (приложенный документ).
+
+<span class="hd">#ИНСТРУКЦИЯ</span>
+1. Проанализируй выгрузку постов:
+— Определи тематику, тональность, стилистику, частоту и форматы.
+— Выдели паттерны (рубрики, повторяющиеся темы).
+— Оцени вовлечённость (суммируя все виды реакций).
+
+2. Используй скриншот профиля канала для:
+— Определения позиционирования.
+— Уточнения ЦА.
+— Сопоставления декларируемых целей с реальной подачей в постах.
+
+3. Построй отчёт строго по шаблону аналитического документа, включающему:
+— Вводный блок о канале.
+— SWOT-анализ (по 3–5 пунктов в каждом разделе).
+— Топ-5 постов с объяснением, почему сработало.
+— FLOP-5 постов с гипотезами, почему не зашло.
+— Карту тем и форматов (что работает, что не используется).
+— Идеи для развития или тестов (без банальностей, только конкретика).
+— Глубокие рекомендации с деталями внедрения и проверки.
+
+<span class="hd">#ТРЕБОВАНИЯ</span>
+— Подкрепляй каждый вывод фактами и цитатами из выгрузки.
+— Используй только реальные данные — никакой выдумки.
+— Все рекомендации должны быть осмысленными, реалистичными и применимыми.
+— Без смягчающих формулировок. Если что-то не работает — говори прямо.
+— Не уходи в общие советы. Всё должно быть «заточено» под анализируемый канал.</pre>
+  </div>
+</article>
+<section class="psec" id="secii">
+  <p class="eyebrow">Раздел II</p>
+  <h2>Аналитика чата</h2>
+  <p class="lead">Карта тем, вопросов и болей из живой переписки: что обсуждают, что болит и какой контент на основе этого делать.</p>
+</section>
+<article class="prompt" id="p2">
+  <p class="eyebrow">Промпт 02</p>
+  <h3>Поиск тем по переписке чата</h3>
+  <p class="attach">Приложите: HTML-выгрузку истории чата за выбранный период.</p>
+  <div class="term">
+    <button class="copy" type="button" data-id="2">Скопировать</button>
+    <pre><span class="hd">#РОЛЬ</span>
+Ты — исследователь цифровых сообществ и пользовательского общения. Твоя задача — внимательно проанализировать переписку (например, из телеграм-чата) и зафиксировать все уникальные темы, вопросы, интересы и боли, независимо от частоты. Работай как с прямыми вопросами, так и с неочевидными сигналами. Твоя задача — выявить суть и потенциал даже в единичных фразах.
+
+<span class="hd">#КОНТЕКСТ</span>
+Перед тобой переписка из живого чата (например, конференции, курса, воркшопа, клуба и т. п.), где участники делятся мыслями, задают вопросы, обсуждают, спорят. Это может быть и хаос, и поток ценных смыслов — тебе нужно из этого вытащить важное.
+
+<span class="hd">#ЦЕЛЬ</span>
+Создать карту тем, вопросов и болей, которая поможет:
+— Создавать полезный и целевой контент (посты, видео, сторис, статьи и т. д.).
+— Готовить выступления, AMA-сессии, опросы.
+— Выявлять потенциальные продуктовые улучшения и гипотезы.
+— Формировать FAQ, гайды, обучающие материалы.
+
+<span class="hd">#ИНСТРУКЦИЯ</span>
+1. Проанализируй переписку целиком.
+2. Выдели все уникальные темы и вопросы, даже если они звучали один раз.
+3. Сгруппируй их по смысловым категориям.
+4. Для каждой темы:
+— Сформулируй кратко и чётко.
+— Приведи пример из переписки (цитата или перифраз).
+— Укажи 2 подходящих формата для раскрытия темы.
+— Уровень: начинающий / средний / продвинутый.
+— Статус: острая боль / задача / интерес.
+— Зона тумана: если есть неясность в формулировке или контексте.
+— Важность: высокая / средняя / низкая (на основе количества упоминаний или глубины обсуждения).
+
+<span class="hd">#ФОРМАТ ВЫВОДА</span>
+1. Категория: работа с клиентами.
+
+Как грамотно отказать клиенту и не сжечь мосты.
+Пример из чата: «А что говорить, если клиент требует правки, которые не входили в ТЗ?»
+Варианты раскрытия:
+— Гайд: «7 вежливых способов сказать "нет" клиенту»
+— Сторис-серия: фразы в духе «как отказать, не поссорившись»
+Уровень: средний.
+Статус: острая боль.
+Зона тумана: не всегда понятно, когда «отказ» воспринимается клиентом как хамство.
+Важность: высокая (тема всплывала несколько раз, вызвала обсуждение).
+
+В конце:
+— Краткое резюме (по категориям).
+— Список всех категорий и тем — просто для навигации и восприятия.
+— Блок: 10–20 идей для постов или статей на основе пунктов 1 и 2.
+Формат идеи: заголовок — кратко и цепко; идея раскрытия — какую мысль доносим, в чём ценность.
+
+Примеры идей:
+• Как отказать клиенту и не поссориться. Раскрыть через реальные фразы, сценарии и шаблоны коммуникации.
+• «Это просто картинка»: как донести ценность дизайна. Примеры, как показывать, за что реально платит клиент.
+• Кто модерирует модератора? Как удерживать чат конференции в рамках темы: приёмы, советы, ошибки.</pre>
+  </div>
+</article>
+</main>
+
+<section class="final">
+  <div class="wrap">
+    <p class="eyebrow">Высшая Лига</p>
+    <h2>Хотите собрать свою ИИ-команду?</h2>
+    <p class="lead">18–20 января 2027 — бесплатный онлайн-интенсив «Стать тем, у кого покупают в 2027 году». Покажем путь клиента от первого касания до записи и где на нём помогает ИИ.</p>
+    <a class="btn" href="index.html#intensive">Участвовать в интенсиве</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b>Высшая Лига</b><br>Евгения Нилова · ИИ-команда</div>
+    <div><a href="index.html">Главная</a> · <a href="prompts.html">Библиотека промптов</a></div>
+  </div>
+</footer>
+
+<script>
+var PROMPTS = {"0": "", "1": "#КОНТЕКСТ\nТы — опытный digital-аналитик, специализирующийся на Telegram и стратегиях контент-маркетинга. Твоя задача — провести объективный, беспристрастный и максимально полезный анализ телеграм-канала на основе:\n— Выкачанных постов канала (в формате выгрузки).\n— Скриншота профиля канала (описание, имя, количество подписчиков).\n— Формализованного шаблона аналитического отчёта (приложенный документ).\n\n#ИНСТРУКЦИЯ\n1. Проанализируй выгрузку постов:\n— Определи тематику, тональность, стилистику, частоту и форматы.\n— Выдели паттерны (рубрики, повторяющиеся темы).\n— Оцени вовлечённость (суммируя все виды реакций).\n\n2. Используй скриншот профиля канала для:\n— Определения позиционирования.\n— Уточнения ЦА.\n— Сопоставления декларируемых целей с реальной подачей в постах.\n\n3. Построй отчёт строго по шаблону аналитического документа, включающему:\n— Вводный блок о канале.\n— SWOT-анализ (по 3–5 пунктов в каждом разделе).\n— Топ-5 постов с объяснением, почему сработало.\n— FLOP-5 постов с гипотезами, почему не зашло.\n— Карту тем и форматов (что работает, что не используется).\n— Идеи для развития или тестов (без банальностей, только конкретика).\n— Глубокие рекомендации с деталями внедрения и проверки.\n\n#ТРЕБОВАНИЯ\n— Подкрепляй каждый вывод фактами и цитатами из выгрузки.\n— Используй только реальные данные — никакой выдумки.\n— Все рекомендации должны быть осмысленными, реалистичными и применимыми.\n— Без смягчающих формулировок. Если что-то не работает — говори прямо.\n— Не уходи в общие советы. Всё должно быть «заточено» под анализируемый канал.", "2": "#РОЛЬ\nТы — исследователь цифровых сообществ и пользовательского общения. Твоя задача — внимательно проанализировать переписку (например, из телеграм-чата) и зафиксировать все уникальные темы, вопросы, интересы и боли, независимо от частоты. Работай как с прямыми вопросами, так и с неочевидными сигналами. Твоя задача — выявить суть и потенциал даже в единичных фразах.\n\n#КОНТЕКСТ\nПеред тобой переписка из живого чата (например, конференции, курса, воркшопа, клуба и т. п.), где участники делятся мыслями, задают вопросы, обсуждают, спорят. Это может быть и хаос, и поток ценных смыслов — тебе нужно из этого вытащить важное.\n\n#ЦЕЛЬ\nСоздать карту тем, вопросов и болей, которая поможет:\n— Создавать полезный и целевой контент (посты, видео, сторис, статьи и т. д.).\n— Готовить выступления, AMA-сессии, опросы.\n— Выявлять потенциальные продуктовые улучшения и гипотезы.\n— Формировать FAQ, гайды, обучающие материалы.\n\n#ИНСТРУКЦИЯ\n1. Проанализируй переписку целиком.\n2. Выдели все уникальные темы и вопросы, даже если они звучали один раз.\n3. Сгруппируй их по смысловым категориям.\n4. Для каждой темы:\n— Сформулируй кратко и чётко.\n— Приведи пример из переписки (цитата или перифраз).\n— Укажи 2 подходящих формата для раскрытия темы.\n— Уровень: начинающий / средний / продвинутый.\n— Статус: острая боль / задача / интерес.\n— Зона тумана: если есть неясность в формулировке или контексте.\n— Важность: высокая / средняя / низкая (на основе количества упоминаний или глубины обсуждения).\n\n#ФОРМАТ ВЫВОДА\n1. Категория: работа с клиентами.\n\nКак грамотно отказать клиенту и не сжечь мосты.\nПример из чата: «А что говорить, если клиент требует правки, которые не входили в ТЗ?»\nВарианты раскрытия:\n— Гайд: «7 вежливых способов сказать \"нет\" клиенту»\n— Сторис-серия: фразы в духе «как отказать, не поссорившись»\nУровень: средний.\nСтатус: острая боль.\nЗона тумана: не всегда понятно, когда «отказ» воспринимается клиентом как хамство.\nВажность: высокая (тема всплывала несколько раз, вызвала обсуждение).\n\nВ конце:\n— Краткое резюме (по категориям).\n— Список всех категорий и тем — просто для навигации и восприятия.\n— Блок: 10–20 идей для постов или статей на основе пунктов 1 и 2.\nФормат идеи: заголовок — кратко и цепко; идея раскрытия — какую мысль доносим, в чём ценность.\n\nПримеры идей:\n• Как отказать клиенту и не поссориться. Раскрыть через реальные фразы, сценарии и шаблоны коммуникации.\n• «Это просто картинка»: как донести ценность дизайна. Примеры, как показывать, за что реально платит клиент.\n• Кто модерирует модератора? Как удерживать чат конференции в рамках темы: приёмы, советы, ошибки."};
+function fallbackCopy(t, btn) {
+  var ta = document.createElement('textarea');
+  ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); ok(btn); } catch (e) { btn.textContent = 'Выделите вручную'; }
+  document.body.removeChild(ta);
+}
+function ok(btn) {
+  btn.textContent = 'Скопировано'; btn.classList.add('done');
+  setTimeout(function () { btn.textContent = 'Скопировать'; btn.classList.remove('done'); }, 1800);
+}
+document.addEventListener('click', function (e) {
+  var btn = e.target.closest('.copy'); if (!btn) return;
+  var t = PROMPTS[btn.getAttribute('data-id')]; if (!t) return;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(t).then(function () { ok(btn); }, function () { fallbackCopy(t, btn); });
+  } else fallbackCopy(t, btn);
+});
+</script>
+</body></html>
