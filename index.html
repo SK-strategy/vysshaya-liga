@@ -152,9 +152,11 @@ nav a:hover{color:var(--bronze)}
 
 /* подарки */
 .gifts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px}
-.gift{background:var(--milk);border:1px solid rgba(142,106,82,.5);padding:clamp(24px,2.6vw,36px);display:grid;gap:14px;align-content:start}
-.gift .num{font:500 clamp(34px,3.4vw,46px)/1 var(--serif);color:var(--bronze-deep)}
-.gift p{font-size:15.5px;line-height:1.55}
+.gift{background:var(--graphite);color:var(--milk);display:grid;grid-template-rows:auto 1fr;overflow:hidden}
+.gift img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+.gift .body{padding:24px 26px 30px;display:grid;gap:12px;align-content:start}
+.gift .num{font:500 clamp(30px,3vw,40px)/1 var(--serif);color:var(--bronze)}
+.gift p{font-size:15.5px;line-height:1.55;color:rgba(234,225,216,.78)}
 .gifts-foot{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:36px}
 .gifts-foot span{font-size:14.5px;color:#5A5653;max-width:36ch}
 .paper .btn.ghost{background:transparent;color:var(--graphite);border-color:var(--line-l)}
@@ -490,9 +492,9 @@ body.v-thanks .view.on{display:block}
     <h2 style="margin-top:14px;max-width:22ch">Три подарка сразу после регистрации</h2>
     <p class="lead" style="margin-top:22px">Придут в канал Высшей Лиги ещё до начала интенсива — можно применять сразу.</p>
     <div class="gifts">
-      <div class="gift"><span class="num">01</span><h3>18 промптов, которые пишут за тебя</h3><p>18 проверенных промптов на все задачи эксперта: от статьи до рекламного объявления. Открыл, вставил тему, забрал текст.</p></div>
-      <div class="gift"><span class="num">02</span><h3>Аналитика ТГ канала и чата с ИИ</h3><p>Выгрузи данные канала и чата за 3 шага и получи от ИИ SWOT-анализ канала и карту тем, которые реально волнуют аудиторию и подскажут темы для контента.</p></div>
-      <div class="gift"><span class="num">03</span><h3>Reels-конвейер</h3><p>Пошаговая инструкция и готовый запрос для ИИ: как из одного длинного видео сделать запас коротких роликов на недели вперёд.</p></div>
+      <div class="gift"><img src="img/gift-prompts.jpg" alt="Стопка карточек с промптами на тёмном фоне с бронзовым акцентом" loading="lazy"><div class="body"><span class="num">01</span><h3>18 промптов, которые пишут за тебя</h3><p>18 проверенных промптов на все задачи эксперта: от статьи до рекламного объявления. Открыл, вставил тему, забрал текст.</p></div></div>
+      <div class="gift"><img src="img/gift-analytics.jpg" alt="Бронзовая лупа над чатами и графиком роста" loading="lazy"><div class="body"><span class="num">02</span><h3>Аналитика ТГ канала и чата с ИИ</h3><p>Выгрузи данные канала и чата за 3 шага и получи от ИИ SWOT-анализ канала и карту тем, которые реально волнуют аудиторию и подскажут темы для контента.</p></div></div>
+      <div class="gift"><img src="img/gift-reels.jpg" alt="Длинная киноплёнка превращается в конвейер коротких вертикальных видео" loading="lazy"><div class="body"><span class="num">03</span><h3>Reels-конвейер</h3><p>Пошаговая инструкция и готовый запрос для ИИ: как из одного длинного видео сделать запас коротких роликов на недели вперёд.</p></div></div>
     </div>
     <div class="gifts-foot">
       <a class="btn" href="#tariffs">Зарегистрироваться и забрать подарки</a>
