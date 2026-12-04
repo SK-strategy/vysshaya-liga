@@ -1,6 +1,6 @@
 # Высшая Лига — лендинг интенсива Евгении Ниловой
 
-Статический сайт (чистый HTML/CSS/JS, без сборки). Продакшен: https://personalcoach.pro, тестовая площадка: GitHub Pages.
+Статический сайт (чистый HTML/CSS/JS, без сборки). Продакшен: https://personalcoach.pro.
 
 ## Структура
 
@@ -36,10 +36,10 @@
 git add -A && git -c user.name="SK-strategy" -c user.email="SK-strategy@users.noreply.github.com" commit -m "..." && git push
 ```
 
-GitHub Pages пересобирается ~40–60 сек после push; у Pages кэш max-age=600 — проверять через `curl -s https://sk-strategy.github.io/vysshaya-liga/index.html | grep ...`, пользователю советовать Cmd+Shift+R.
+После push в `main` продакшен обновляется автоматически: cron на VPS `138.16.183.89` раз в минуту запускает `/usr/local/bin/personalcoach-deploy`, забирает репозиторий через read-only GitHub deploy key и синхронизирует файлы только в `/var/www/personalcoach.pro`. Лог: `/var/log/personalcoach-deploy.log`, исходник скрипта: `deploy/server-update.sh`. GitHub Pages не используется.
 
-Продакшен на VPS `138.16.183.89` обновляется командой `./deploy.sh`: rsync загружает файлы по SSH (`root`, ключ `~/.ssh/oknalog_deploy`) только в `/var/www/personalcoach.pro` и выставляет права 755/644. Если SSH зависает до запроса пароля, сначала отключить VPN.
+Для немедленной выкладки без ожидания cron можно выполнить `./deploy.sh`: rsync по SSH (`root`, ключ `~/.ssh/oknalog_deploy`) загружает файлы только в `/var/www/personalcoach.pro` и выставляет права 755/644. Если SSH зависает до запроса пароля, сначала отключить VPN.
 
 Сайт работает в отдельном Docker-контейнере `personalcoach-site` (nginx), без публикации портов на хост. Общий Caddy проекта `ok-nalog` проксирует на него `personalcoach.pro` и выпускает TLS; блок домена хранится в `deploy/personalcoach.caddy` и добавлен в `/opt/ok-nalog/Caddyfile.prod`. Не изменять контейнеры, Compose и каталоги `ok-nalog`. При обновлении его `Caddyfile.prod` проверять, что блок `personalcoach.pro` сохранён.
 
-После правок: выполнить `./deploy.sh`, проверить изменения на https://personalcoach.pro, ответ 200 у https://oknalog.net и визуально мобильную версию.
+После правок: дождаться автоматической выкладки, проверить изменения на https://personalcoach.pro, ответ 200 у https://oknalog.net и визуально мобильную версию.

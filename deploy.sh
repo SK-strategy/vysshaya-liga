@@ -15,6 +15,7 @@ SSH=(ssh -i "$KEY" -p "$PORT" -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectT
 rsync -az --delete-delay \
   -e "ssh -i '$KEY' -p '$PORT' -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=10" \
   --exclude='.git/' \
+  --exclude='.github/' \
   --exclude='.DS_Store' \
   --exclude='AGENTS.md' \
   --exclude='deploy.sh' \
