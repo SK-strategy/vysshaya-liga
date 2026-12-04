@@ -1,6 +1,6 @@
 # Высшая Лига — лендинг интенсива Евгении Ниловой
 
-Статический сайт (чистый HTML/CSS/JS, без сборки), задеплоен на GitHub Pages.
+Статический сайт (чистый HTML/CSS/JS, без сборки). Продакшен: https://personalcoach.pro, тестовая площадка: GitHub Pages.
 
 ## Структура
 
@@ -38,4 +38,8 @@ git add -A && git -c user.name="SK-strategy" -c user.email="SK-strategy@users.no
 
 GitHub Pages пересобирается ~40–60 сек после push; у Pages кэш max-age=600 — проверять через `curl -s https://sk-strategy.github.io/vysshaya-liga/index.html | grep ...`, пользователю советовать Cmd+Shift+R.
 
-После правок: проверить, что изменения видны на живом сайте, и визуально не сломана мобильная версия.
+Продакшен на VPS `138.16.183.89` обновляется командой `./deploy.sh`: rsync загружает файлы по SSH (`root`, ключ `~/.ssh/oknalog_deploy`) только в `/var/www/personalcoach.pro` и выставляет права 755/644. Если SSH зависает до запроса пароля, сначала отключить VPN.
+
+Сайт работает в отдельном Docker-контейнере `personalcoach-site` (nginx), без публикации портов на хост. Общий Caddy проекта `ok-nalog` проксирует на него `personalcoach.pro` и выпускает TLS; блок домена хранится в `deploy/personalcoach.caddy` и добавлен в `/opt/ok-nalog/Caddyfile.prod`. Не изменять контейнеры, Compose и каталоги `ok-nalog`. При обновлении его `Caddyfile.prod` проверять, что блок `personalcoach.pro` сохранён.
+
+После правок: выполнить `./deploy.sh`, проверить изменения на https://personalcoach.pro, ответ 200 у https://oknalog.net и визуально мобильную версию.

@@ -1,0 +1,8 @@
+personalcoach.pro {
+	encode zstd gzip
+	reverse_proxy personalcoach-site:80
+}
+
+www.personalcoach.pro {
+	redir https://personalcoach.pro{uri} 308
+}
