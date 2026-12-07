@@ -208,9 +208,20 @@ nav a:hover{color:var(--bronze)}
 .grid-bg{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(213,172,145,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(213,172,145,.07) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 80% 80% at 70% 40%,#000 0,transparent 75%);mask-image:radial-gradient(ellipse 80% 80% at 70% 40%,#000 0,transparent 75%)}
 .hero{position:relative}
 .hero .wrap{position:relative}
-.hero-text h1{line-height:.95}
-.hero-text h1 .q{display:block}
-.hero-text h1 em{font-style:normal;display:block;margin-top:.22em;font-size:.62em;line-height:1.02;background:linear-gradient(95deg,#F1CDB4,var(--bronze) 55%,#B98466);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-text{gap:22px}
+.hero-text h1{line-height:1.06;max-width:16ch}
+.hero-text h1 .q{display:block;font-size:clamp(34px,4.4vw,58px)}
+/* дескриптор — отдельный уровень, а не второй заголовок: антиква меньшего кегля, без градиента */
+.hero-text .sub{font:400 clamp(20px,1.9vw,26px)/1.32 var(--serif);color:var(--bronze);max-width:34ch;text-wrap:balance;letter-spacing:.004em}
+.hero-text .lead{font-size:15.5px;line-height:1.66;max-width:54ch}
+.hero-text .btns{margin-top:6px}
+@media(min-width:821px){.hero .wrap{grid-template-columns:1.12fr .88fr}}
+@media(max-width:820px){
+  .hero-text{gap:18px}
+  .hero-text h1 .q{font-size:clamp(30px,8.4vw,40px);line-height:1.08}
+  .hero-text .sub{font-size:21px;line-height:1.34;max-width:32ch}
+  .hero-text .lead{font-size:15px;line-height:1.6}
+}
 .chip-ai{position:absolute;display:flex;gap:12px;align-items:center;padding:12px 16px;background:rgba(23,24,25,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(213,172,145,.35);box-shadow:0 12px 40px rgba(0,0,0,.35);font:500 13px/1.3 var(--sans);color:var(--milk);animation:float 7s ease-in-out infinite}
 .chip-ai small{display:block;font:400 11px/1.4 var(--mono);color:rgba(234,225,216,.65);letter-spacing:.04em}
 .chip-ai i{width:9px;height:9px;border-radius:50%;background:#9ED8A8;box-shadow:0 0 12px #9ED8A8;flex:none;animation:blink 2.4s infinite}
@@ -378,7 +389,8 @@ body.v-thanks .view.on{display:block}
   <div class="wrap">
     <div class="hero-text">
       <p class="eyebrow">Евгения Нилова · бизнес-психолог · стратег · продюсер</p>
-      <h1><span class="q">Стать тем, у кого покупают в 2027 году</span><em>Собери ИИ-команду, которая пишет и монтирует контент, помогает привлекать клиентов и ведёт их от первого сообщения до записи</em></h1>
+      <h1><span class="q">Стать тем, у кого покупают в&nbsp;2027&nbsp;году</span></h1>
+      <p class="sub">Собери ИИ-команду, которая пишет и монтирует контент, помогает привлекать клиентов и ведёт их от первого сообщения до записи</p>
       <p class="lead muted">На бесплатном онлайн-интенсиве «Высшая Лига» покажем весь путь эксперта, у которого расписание заполнено клиентами. Разберём, как люди узнают о нём, почему выбирают его услугу и как доходят до записи. Покажем, где на этом пути помогает ИИ — от монтажа до продаж.</p>
       <div class="btns">
         <a class="btn" href="#intensive">Участвовать в интенсиве</a>
