@@ -661,18 +661,6 @@ body.v-thanks .view.on{display:block}
 </footer>
 
 <!-- Страницы подтверждения -->
-<div class="view" id="view-free"><div class="wrap">
-  <p class="eyebrow">Регистрация</p><h2>Ты зарегистрирована</h2>
-  <p class="lead">Выбери удобную площадку и забери бонус в канале интенсива: Telegram или MAX. Останься в канале: здесь будут полезные материалы, подготовка и ссылки на эфиры.</p>
-  <div class="btns"><a class="btn" href="#" data-todo="tg">Канал и бонус в TG</a><a class="btn ghost" href="#" data-todo="max">Канал и бонус в MAX</a></div>
-  <p><a href="#top" data-home>← Вернуться на сайт</a></p>
-</div></div>
-<div class="view" id="view-paid"><div class="wrap">
-  <p class="eyebrow">Оплата</p><h2>Платёж подтверждён</h2>
-  <p class="lead">Пакет оплачен. Выбери Telegram или MAX и запусти бот: там лежат твои бонусы. После эфиров записи придут туда же. Если доступ не открылся, напиши в поддержку: [контакт].</p>
-  <div class="btns"><a class="btn" href="#" data-todo="tg">Мои материалы в TG</a><a class="btn ghost" href="#" data-todo="max">Мои материалы в MAX</a></div>
-  <p><a href="#top" data-home>← Вернуться на сайт</a></p>
-</div></div>
 <div class="view" id="view-strat"><div class="wrap">
   <p class="eyebrow">Стратсессия</p><h2>Заявка отправлена</h2>
   <p class="lead">Мы проверим, подходит ли формат для твоей ситуации, и напишем тебе. Если подойдёт, пришлём ссылку на оплату и предложим время встречи.</p>
@@ -696,14 +684,14 @@ body.v-thanks .view.on{display:block}
 <div class="modal" id="m-paid" role="dialog" aria-modal="true" aria-labelledby="t-paid" aria-hidden="true"><div class="sheet">
   <button class="close" type="button" aria-label="Закрыть" data-close>×</button>
   <h3 id="t-paid">Записи и бонусы: <span data-price="now">790 ₽</span></h3>
-  <p class="muted">Записи эфиров всех дней и платные бонусы в боте.</p>
+  <p class="muted">Записи эфиров всех дней и платные бонусы придут в выбранный бот.</p>
   <form data-form="paid" novalidate>
     <div class="field"><label for="p-name">Как тебя зовут</label><input id="p-name" name="name" autocomplete="name" required></div>
     <div class="field"><label for="p-contact">Телефон или email</label><input id="p-contact" name="contact" autocomplete="email" required></div>
     <fieldset class="field"><legend>Где удобнее получить материалы</legend><div class="opts"><label><input type="radio" name="p" value="tg" checked>Telegram</label><label><input type="radio" name="p" value="max">MAX</label></div></fieldset>
     <label class="consent"><input type="checkbox" name="c" required><span>Согласна на обработку персональных данных, с политикой конфиденциальности и офертой.</span></label>
     <p class="err" role="alert"></p>
-    <button class="btn" type="submit">Перейти к оплате</button>
+    <button class="btn" type="submit">Перейти в бот</button>
   </form>
 </div></div>
 <div class="modal" id="m-strat" role="dialog" aria-modal="true" aria-labelledby="t-strat" aria-hidden="true"><div class="sheet">
@@ -743,7 +731,7 @@ body.v-thanks .view.on{display:block}
   document.addEventListener('visibilitychange',function(){if(!document.hidden&&!still)draw();});
 })();
 (function(){
-  var views={'thanks-free':'view-free','thanks-paid':'view-paid','thanks-strat':'view-strat'};
+  var views={'thanks-strat':'view-strat'};
   var lastFocus=null;
   function route(){
     var h=(location.hash||'').slice(1), id=views[h];
@@ -775,6 +763,7 @@ body.v-thanks .view.on{display:block}
     if(e.target.closest('[data-home]')){e.preventDefault();history.pushState('',document.title,location.pathname);route();}
   });
   document.addEventListener('keydown',function(e){if(e.key==='Escape')closeM();});
+  var BOT_LINKS={tg:'https://t.me/vysshaya_liga_ai',max:'https://max.ru/id543307069896_1_bot'};
   document.querySelectorAll('form[data-form]').forEach(function(f){
     f.addEventListener('submit',function(e){
       e.preventDefault();
@@ -783,7 +772,13 @@ body.v-thanks .view.on{display:block}
       if(!n){err.textContent='Укажи, как к тебе обращаться.';return;}
       if(!ok){err.textContent='Проверь контакт: нужен email или телефон с кодом.';return;}
       if(!f.elements.c.checked){err.textContent='Нужно согласие на обработку персональных данных.';return;}
-      err.textContent=''; closeM(); location.hash='thanks-'+f.getAttribute('data-form');
+      err.textContent='';
+      var formKey=f.getAttribute('data-form');
+      if(formKey==='strat'){closeM();location.hash='thanks-strat';return;}
+      var scenario=formKey==='paid'?'buy':formKey;
+      var platform=f.elements.p.value==='max'?'max':'tg';
+      closeM();
+      location.href=BOT_LINKS[platform]+'?start='+encodeURIComponent(scenario+'_site');
     });
   });
 })();
@@ -792,8 +787,6 @@ body.v-thanks .view.on{display:block}
 (function(){
   var PRICE = { now: 790, next: 1590 };
   var switchAt = '2027-01-12T10:00:00+03:00';
-  var linkIntro = 'PAY_LINK_790';
-  var linkBase  = 'PAY_LINK_1590';
   var switched = Date.now() >= new Date(switchAt).getTime();
   var value = switched ? PRICE.next : PRICE.now;
   var formatted = String(value).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0');
