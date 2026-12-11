@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://esender-bot-staries.waw0.amvera.tech http://127.0.0.1:8081; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'">
+  <title>Заявки — Высшая Лига</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/admin/admin.css">
+  <script src="/admin/admin.js" defer></script>
+</head>
+<body>
+<header class="admin-header">
+  <a class="admin-logo" href="/">Высшая Лига</a>
+  <span>Администрирование заявок</span>
+</header>
+<main class="admin-main">
+  <section class="login-card" id="login-view" aria-labelledby="login-title">
+    <p class="admin-kicker">Закрытый раздел</p>
+    <h1 id="login-title">Вход в админку</h1>
+    <p class="login-note">Введите серверные логин и пароль администратора. Они не сохраняются после закрытия вкладки.</p>
+    <form id="login-form">
+      <label>Логин<input name="username" autocomplete="username" required autofocus></label>
+      <label>Пароль<input name="password" type="password" autocomplete="current-password" required></label>
+      <p class="admin-error" id="login-error" role="alert"></p>
+      <button class="admin-button" type="submit">Войти</button>
+    </form>
+  </section>
+
+  <section id="dashboard" aria-labelledby="dashboard-title" hidden>
+    <div class="dashboard-head">
+      <div><p class="admin-kicker">Персональные данные</p><h1 id="dashboard-title">Заявки с сайта</h1></div>
+      <button class="admin-button admin-button--ghost" id="logout" type="button">Выйти</button>
+    </div>
+    <div class="toolbar">
+      <span class="lead-count" id="lead-count">Заявок: 0</span>
+      <div class="toolbar-actions">
+        <button class="admin-button admin-button--ghost" id="refresh" type="button">Обновить</button>
+        <button class="admin-button" id="export" type="button">Скачать CSV</button>
+      </div>
+    </div>
+    <p class="admin-status" id="admin-status" role="status"></p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Дата</th><th>Форма</th><th>Имя</th><th>Контакт</th><th>Площадка</th><th>Реклама</th><th>Услуга</th><th>Опыт продаж</th><th>Источник клиентов</th><th>Что держится на владельце</th><th>Опыт с ИИ</th><th>ID</th></tr></thead>
+        <tbody id="leads-body"></tbody>
+      </table>
+      <p class="empty-state" id="empty-state" hidden>Заявок пока нет.</p>
+    </div>
+    <p class="privacy-note">Доступ к этой странице и выгрузкам предназначен только оператору персональных данных. CSV открывается в Excel и других табличных редакторах.</p>
+  </section>
+</main>
+</body>
+</html>

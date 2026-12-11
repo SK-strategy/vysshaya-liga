@@ -373,6 +373,14 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .opts input{width:auto;accent-color:var(--graphite)}
 .consent{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.45;color:#4B4744}
 .consent input{margin-top:3px;accent-color:var(--graphite);flex:none}
+.form-docs{margin:0;font-size:12.5px;line-height:1.5;color:#5A5653}
+.cookie-banner{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:16px max(20px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));background:rgba(23,24,25,.97);color:var(--milk);border-top:1px solid var(--bronze);box-shadow:0 -12px 40px rgba(0,0,0,.28)}
+.cookie-inner{max-width:1180px;margin:auto;display:flex;align-items:center;gap:24px}
+.cookie-text{font-size:14px;line-height:1.55;max-width:850px}
+.cookie-text a{color:var(--bronze)}
+.cookie-button{flex:none;margin-left:auto;padding:13px 28px;border:1px solid var(--bronze);background:var(--bronze);color:var(--ink);font:600 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.cookie-button:hover{background:transparent;color:var(--bronze)}
+@media(max-width:620px){.cookie-inner{align-items:stretch;flex-direction:column;gap:12px}.cookie-button{margin-left:0;width:100%;min-height:46px}.cookie-text{font-size:12.5px}}
 .err{color:#9B2C2C;font-size:14px;min-height:1em}
 .sheet .btn{justify-self:start;background:var(--graphite);border-color:var(--graphite);color:var(--milk)}
 .sheet .btn:hover{background:transparent;color:var(--graphite)}
@@ -654,10 +662,17 @@ body.v-thanks .view.on{display:block}
 <footer data-a11y-shell="1">
   <div class="wrap">
     <div class="col"><b style="letter-spacing:.3em;text-transform:uppercase;color:var(--milk);font-weight:500">Высшая Лига</b><span>Евгения Нилова · ИИ-команда</span></div>
-    <div class="col"><span>Поддержка: [контакт добавим]</span><span>Реквизиты: [добавим перед запуском]</span></div>
-    <div class="col"><a href="#" data-todo="doc">Политика персональных данных</a><a href="#" data-todo="doc">Договор-оферта</a></div>
+    <div class="col"><span>Поддержка: <a href="https://t.me/janenilova" target="_blank" rel="noopener">@janenilova</a></span><span>ИП Нилова Евгения Игоревна</span><span>ИНН 543307069896 · ОГРНИП 324547600193896</span><a href="requisites.html">Все реквизиты</a></div>
+    <div class="col"><a href="privacy.html">Политика обработки персональных данных</a><a href="personal-data-consent.html">Согласие на обработку персональных данных</a><a href="marketing-consent.html">Согласие на рекламную рассылку</a><a href="cookies.html">Уведомление cookie и согласие</a></div>
   </div>
 </footer>
+
+<div class="cookie-banner" id="cookie-banner" role="region" aria-label="Уведомление об использовании cookie" hidden>
+  <div class="cookie-inner">
+    <p class="cookie-text">Используем необходимые cookie для работы сайта и сохранения настроек. Нажимая «Ок», вы соглашаетесь с <a href="cookies.html">использованием cookie</a> и <a href="privacy.html">политикой обработки данных</a>.</p>
+    <button class="cookie-button" id="cookie-accept" type="button">Ок</button>
+  </div>
+</div>
 
 <!-- Страницы подтверждения -->
 <div class="view" id="view-strat"><div class="wrap">
@@ -675,7 +690,9 @@ body.v-thanks .view.on{display:block}
     <div class="field"><label for="f-name">Как тебя зовут</label><input id="f-name" name="name" autocomplete="name" required></div>
     <div class="field"><label for="f-contact">Телефон</label><input id="f-contact" name="contact" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 (9XX) XXX - XXXX" maxlength="19" data-phone required></div>
     <fieldset class="field"><legend>Где удобнее</legend><div class="opts"><label><input type="radio" name="p" value="tg" checked>Telegram</label><label><input type="radio" name="p" value="max">MAX</label></div></fieldset>
-    <label class="consent"><input type="checkbox" name="c" required><span>Согласна на обработку персональных данных и с политикой конфиденциальности.</span></label>
+    <label class="consent"><input type="checkbox" name="c" required><span>Согласна на <a href="personal-data-consent.html" target="_blank" rel="noopener">обработку персональных данных</a> и принимаю <a href="privacy.html" target="_blank" rel="noopener">Политику обработки персональных данных</a>.</span></label>
+    <label class="consent"><input type="checkbox" name="marketing"><span>Согласна на <a href="marketing-consent.html" target="_blank" rel="noopener">рекламную рассылку</a> (необязательно).</span></label>
+    <p class="form-docs"><a href="cookies.html" target="_blank" rel="noopener">Уведомление cookie и согласие</a></p>
     <p class="err" role="alert"></p>
     <button class="btn" type="submit">Продолжить регистрацию в боте</button>
   </form>
@@ -688,7 +705,9 @@ body.v-thanks .view.on{display:block}
     <div class="field"><label for="p-name">Как тебя зовут</label><input id="p-name" name="name" autocomplete="name" required></div>
     <div class="field"><label for="p-contact">Телефон</label><input id="p-contact" name="contact" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 (9XX) XXX - XXXX" maxlength="19" data-phone required></div>
     <fieldset class="field"><legend>Где удобнее получить материалы</legend><div class="opts"><label><input type="radio" name="p" value="tg" checked>Telegram</label><label><input type="radio" name="p" value="max">MAX</label></div></fieldset>
-    <label class="consent"><input type="checkbox" name="c" required><span>Согласна на обработку персональных данных, с политикой конфиденциальности и офертой.</span></label>
+    <label class="consent"><input type="checkbox" name="c" required><span>Согласна на <a href="personal-data-consent.html" target="_blank" rel="noopener">обработку персональных данных</a> и принимаю <a href="privacy.html" target="_blank" rel="noopener">Политику обработки персональных данных</a>.</span></label>
+    <label class="consent"><input type="checkbox" name="marketing"><span>Согласна на <a href="marketing-consent.html" target="_blank" rel="noopener">рекламную рассылку</a> (необязательно).</span></label>
+    <p class="form-docs"><a href="cookies.html" target="_blank" rel="noopener">Уведомление cookie и согласие</a></p>
     <p class="err" role="alert"></p>
     <button class="btn" type="submit">Продолжить регистрацию в боте</button>
   </form>
@@ -705,7 +724,9 @@ body.v-thanks .view.on{display:block}
     <div class="field"><label for="s-src">Откуда приходят клиенты</label><input id="s-src" name="src"></div>
     <div class="field"><label for="s-hold">Что в практике держится только на тебе</label><textarea id="s-hold" name="hold"></textarea></div>
     <div class="field"><label for="s-ai">Опыт с ИИ и какая помощь нужна</label><textarea id="s-ai" name="ai"></textarea></div>
-    <label class="consent"><input type="checkbox" name="c" required><span>Согласна на обработку персональных данных и с политикой конфиденциальности.</span></label>
+    <label class="consent"><input type="checkbox" name="c" required><span>Согласна на <a href="personal-data-consent.html" target="_blank" rel="noopener">обработку персональных данных</a> и принимаю <a href="privacy.html" target="_blank" rel="noopener">Политику обработки персональных данных</a>.</span></label>
+    <label class="consent"><input type="checkbox" name="marketing"><span>Согласна на <a href="marketing-consent.html" target="_blank" rel="noopener">рекламную рассылку</a> (необязательно).</span></label>
+    <p class="form-docs"><a href="cookies.html" target="_blank" rel="noopener">Уведомление cookie и согласие</a></p>
     <p class="err" role="alert"></p>
     <button class="btn" type="submit">Отправить заявку</button>
   </form>
@@ -713,6 +734,18 @@ body.v-thanks .view.on{display:block}
 
 <script>
 
+(function(){
+  var banner=document.getElementById('cookie-banner'),button=document.getElementById('cookie-accept');
+  if(!banner||!button)return;
+  var accepted=document.cookie.split('; ').indexOf('vl_cookie_consent=accepted')!==-1;
+  try{accepted=accepted||localStorage.getItem('vl_cookie_consent')==='accepted';}catch(e){}
+  if(!accepted)banner.hidden=false;
+  button.addEventListener('click',function(){
+    document.cookie='vl_cookie_consent=accepted; Max-Age=31536000; Path=/; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'');
+    try{localStorage.setItem('vl_cookie_consent','accepted');}catch(e){}
+    banner.hidden=true;
+  });
+})();
 (function(){
   var c=document.getElementById('net'); if(!c||!c.getContext) return;
   var x=c.getContext('2d'), P=[], W=0,H=0, dpr=Math.min(window.devicePixelRatio||1,2);
@@ -784,8 +817,9 @@ body.v-thanks .view.on{display:block}
       input.dataset.phoneValue=formatted;
     });
   });
+  var LEAD_API=/^(www\.)?personalcoach\.pro$/.test(location.hostname)?'https://esender-bot-staries.waw0.amvera.tech/webhooks/leads':'http://127.0.0.1:8081/webhooks/leads';
   document.querySelectorAll('form[data-form]').forEach(function(f){
-    f.addEventListener('submit',function(e){
+    f.addEventListener('submit',async function(e){
       e.preventDefault();
       var err=f.querySelector('.err'), n=f.elements.name.value.trim(), c=f.elements.contact.value.trim();
       var isPhone=f.elements.contact.hasAttribute('data-phone');
@@ -793,13 +827,36 @@ body.v-thanks .view.on{display:block}
       if(!n){err.textContent='Укажи, как к тебе обращаться.';return;}
       if(!ok){err.textContent=isPhone?'Введи телефон в формате +7 (9XX) XXX - XXXX.':'Проверь контакт: нужен email или телефон с кодом.';return;}
       if(!f.elements.c.checked){err.textContent='Нужно согласие на обработку персональных данных.';return;}
-      err.textContent='';
       var formKey=f.getAttribute('data-form');
-      if(formKey==='strat'){closeM();location.hash='thanks-strat';return;}
-      var scenario=formKey==='paid'?'buy':formKey;
-      var platform=f.elements.p.value==='max'?'max':'tg';
-      closeM();
-      location.href=BOT_LINKS[platform]+'?start='+encodeURIComponent(scenario+'_site');
+      var platform=f.elements.p?(f.elements.p.value==='max'?'max':'tg'):'';
+      function detail(name){return f.elements[name]?f.elements[name].value.trim():'';}
+      var payload={
+        form:formKey,name:n,contact:c,platform:platform,
+        personalDataConsent:true,marketingConsent:f.elements.marketing.checked,
+        service:detail('service'),sales:detail('sales'),source:detail('src'),
+        hold:detail('hold'),ai:detail('ai')
+      };
+      var submit=f.querySelector('[type="submit"]'),controller=new AbortController();
+      var timer=setTimeout(function(){controller.abort();},15000);
+      submit.disabled=true;
+      err.textContent='Сохраняем заявку…';
+      try{
+        var response=await fetch(LEAD_API,{
+          method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify(payload),signal:controller.signal
+        });
+        if(!response.ok)throw new Error('Lead request failed');
+        err.textContent='';
+        if(formKey==='strat'){closeM();location.hash='thanks-strat';return;}
+        var scenario=formKey==='paid'?'buy':formKey;
+        closeM();
+        location.href=BOT_LINKS[platform]+'?start='+encodeURIComponent(scenario+'_site');
+      }catch(error){
+        err.textContent='Не удалось сохранить заявку. Проверь подключение и попробуй ещё раз.';
+      }finally{
+        clearTimeout(timer);
+        submit.disabled=false;
+      }
     });
   });
 })();
@@ -825,13 +882,6 @@ body.v-thanks .view.on{display:block}
   });
   document.documentElement.setAttribute('data-price-state', switched ? 'next' : 'now');
 })();
-
-/* --- заглушки ссылок --- */
-document.addEventListener('click', function(e){
-  var t = e.target.closest('[data-todo]');
-  if(!t) return;
-  e.preventDefault();
-});
 
 </script>
 

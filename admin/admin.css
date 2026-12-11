@@ -1,0 +1,41 @@
+@font-face{font-family:'Manrope';src:url('/fonts/manrope-400-cyr.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Manrope';src:url('/fonts/manrope-600-cyr.woff2') format('woff2');font-weight:600;font-display:swap}
+:root{--ink:#171819;--graphite:#343331;--bronze:#D5AC91;--milk:#EAE1D8;--paper:#F4EEE7;--line:rgba(23,24,25,.15)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:var(--paper);color:var(--ink);font:400 15px/1.55 'Manrope',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input{font:inherit}
+.admin-header{min-height:68px;padding:16px clamp(20px,4vw,52px);display:flex;align-items:center;justify-content:space-between;gap:20px;background:var(--ink);color:rgba(234,225,216,.68);font-size:13px}
+.admin-logo{color:var(--milk);font-weight:600;letter-spacing:.28em;text-transform:uppercase;text-decoration:none}
+.admin-main{padding:clamp(28px,5vw,64px) clamp(20px,4vw,52px)}
+.login-card{max-width:480px;margin:5vh auto;background:var(--milk);border:1px solid var(--line);padding:clamp(26px,5vw,44px);box-shadow:0 24px 70px rgba(23,24,25,.1)}
+.admin-kicker{margin:0 0 10px;color:#8E6A52;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+h1{margin:0;font-size:clamp(28px,4vw,40px);line-height:1.15;font-weight:600}
+.login-note{margin:18px 0 26px;color:#5A5653;font-size:14px}
+#login-form{display:grid;gap:18px}
+#login-form label{display:grid;gap:7px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#4B4744}
+#login-form input{width:100%;padding:13px 14px;border:1px solid rgba(23,24,25,.28);border-radius:0;background:var(--paper);color:var(--ink);font-size:16px;letter-spacing:0;text-transform:none}
+#login-form input:focus{outline:2px solid #8E6A52;outline-offset:2px}
+.admin-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:12px 20px;border:1px solid var(--graphite);background:var(--graphite);color:var(--milk);font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.admin-button:hover{background:transparent;color:var(--graphite)}
+.admin-button:disabled{opacity:.5;cursor:wait}
+.admin-button--ghost{background:transparent;color:var(--graphite)}
+.admin-button--ghost:hover{background:var(--graphite);color:var(--milk)}
+.admin-error,.admin-status{min-height:1.5em;margin:0;color:#9B2C2C;font-size:13px}
+#dashboard{max-width:1800px;margin:auto}
+.dashboard-head{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;margin-bottom:30px}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 0;border-top:1px solid var(--line)}
+.toolbar-actions{display:flex;gap:10px;flex-wrap:wrap}
+.lead-count{font-weight:600}
+.admin-status{margin-bottom:10px;color:#5A5653}
+.table-wrap{position:relative;overflow:auto;max-height:68vh;background:#fff;border:1px solid var(--line)}
+table{width:100%;min-width:1580px;border-collapse:separate;border-spacing:0;font-size:13px}
+th{position:sticky;top:0;z-index:1;padding:13px 14px;background:var(--graphite);color:var(--milk);font-size:11px;font-weight:600;letter-spacing:.06em;text-align:left;white-space:nowrap}
+td{max-width:260px;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;white-space:pre-wrap;overflow-wrap:anywhere}
+tbody tr:nth-child(even){background:#F8F4EF}
+tbody tr:hover{background:#F0E5DA}
+td:nth-child(1),td:nth-child(2),td:nth-child(5),td:nth-child(6){white-space:nowrap}
+td:last-child{max-width:230px;font-size:11px;color:#706B68}
+.empty-state{padding:36px;text-align:center;color:#706B68}
+.privacy-note{max-width:850px;margin:18px 0 0;color:#706B68;font-size:12.5px}
+@media(max-width:640px){.admin-header{align-items:flex-start;flex-direction:column;gap:4px}.admin-logo{font-size:12px}.admin-main{padding:26px 16px}.login-card{margin:2vh auto}.dashboard-head{flex-direction:column}.dashboard-head .admin-button{align-self:stretch}.toolbar{align-items:stretch;flex-direction:column}.toolbar-actions{display:grid;grid-template-columns:1fr 1fr}.table-wrap{max-height:62vh}}
