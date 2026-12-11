@@ -767,6 +767,7 @@ body.v-thanks .view.on{display:block}
     var d=value.replace(/\D/g,'');
     if(d.charAt(0)==='7'||d.charAt(0)==='8')d=d.slice(1);
     d=d.slice(0,10);
+    if(d.length&&d.charAt(0)!=='9')return null;
     var out='+7';
     if(d.length)out+=' ('+d.slice(0,3);
     if(d.length>=3)out+=')';
@@ -775,7 +776,13 @@ body.v-thanks .view.on{display:block}
     return out;
   }
   document.querySelectorAll('input[data-phone]').forEach(function(input){
-    input.addEventListener('input',function(){input.value=formatPhone(input.value);});
+    input.addEventListener('input',function(){
+      if(!input.value||input.value==='+'){input.value='';input.dataset.phoneValue='';return;}
+      var formatted=formatPhone(input.value);
+      if(formatted===null){input.value=input.dataset.phoneValue||'';return;}
+      input.value=formatted;
+      input.dataset.phoneValue=formatted;
+    });
   });
   document.querySelectorAll('form[data-form]').forEach(function(f){
     f.addEventListener('submit',function(e){
