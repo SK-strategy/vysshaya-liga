@@ -385,6 +385,14 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .sheet .btn{justify-self:start;background:var(--graphite);border-color:var(--graphite);color:var(--milk)}
 .sheet .btn:hover{background:transparent;color:var(--graphite)}
 .sheet .btn.ghost{background:transparent;color:var(--graphite);border-color:rgba(23,24,25,.3)}
+.doc-modal{z-index:70;padding:20px}
+.doc-sheet{position:relative;width:min(1000px,100%);height:calc(100dvh - 40px);margin:0 auto;display:grid;grid-template-rows:auto 1fr;background:var(--paper);color:var(--ink);box-shadow:0 28px 90px rgba(0,0,0,.45)}
+.doc-head{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 18px 14px 24px;background:var(--milk);border-bottom:1px solid var(--line-l)}
+.doc-head h3{font-size:clamp(19px,2.4vw,28px);line-height:1.25}
+.doc-close{flex:none;width:58px;height:58px;padding:0;display:grid;place-items:center;border:1px solid var(--line-l);background:var(--graphite);color:var(--milk);font:300 46px/1 var(--sans);cursor:pointer}
+.doc-close:hover{background:var(--ink);color:var(--bronze)}
+.doc-frame{display:block;width:100%;height:100%;border:0;background:var(--paper)}
+@media(max-width:620px){.doc-modal{padding:0}.doc-sheet{height:100dvh}.doc-head{padding:10px 10px 10px 16px;gap:10px}.doc-close{width:56px;height:56px;font-size:44px}}
 
 /* страницы подтверждения */
 .view{display:none;min-height:100vh;background:var(--graphite);padding-block:clamp(56px,10vw,120px)}
@@ -690,9 +698,9 @@ body.v-thanks .view.on{display:block}
     <div class="field"><label for="f-name">Как тебя зовут</label><input id="f-name" name="name" autocomplete="name" required></div>
     <div class="field"><label for="f-contact">Телефон</label><input id="f-contact" name="contact" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 (9XX) XXX - XXXX" maxlength="19" data-phone required></div>
     <fieldset class="field"><legend>Где удобнее</legend><div class="opts"><label><input type="radio" name="p" value="tg" checked>Telegram</label><label><input type="radio" name="p" value="max">MAX</label></div></fieldset>
-    <label class="consent"><input type="checkbox" name="c" required><span>Согласна на <a href="personal-data-consent.html" target="_blank" rel="noopener">обработку персональных данных</a> и принимаю <a href="privacy.html" target="_blank" rel="noopener">Политику обработки персональных данных</a>.</span></label>
-    <label class="consent"><input type="checkbox" name="marketing"><span>Согласна на <a href="marketing-consent.html" target="_blank" rel="noopener">рекламную рассылку</a> (необязательно).</span></label>
-    <p class="form-docs"><a href="cookies.html" target="_blank" rel="noopener">Уведомление cookie и согласие</a></p>
+    <label class="consent"><input type="checkbox" name="c" required><span>Согласна на <a href="personal-data-consent.html" data-document target="_blank" rel="noopener">обработку персональных данных</a> и принимаю <a href="privacy.html" data-document target="_blank" rel="noopener">Политику обработки персональных данных</a>.</span></label>
+    <label class="consent"><input type="checkbox" name="marketing"><span>Согласна на <a href="marketing-consent.html" data-document target="_blank" rel="noopener">рекламную рассылку</a> (необязательно).</span></label>
+    <p class="form-docs"><a href="cookies.html" data-document target="_blank" rel="noopener">Уведомление cookie и согласие</a></p>
     <p class="err" role="alert"></p>
     <button class="btn" type="submit">Продолжить регистрацию в боте</button>
   </form>
@@ -705,9 +713,9 @@ body.v-thanks .view.on{display:block}
     <div class="field"><label for="p-name">Как тебя зовут</label><input id="p-name" name="name" autocomplete="name" required></div>
     <div class="field"><label for="p-contact">Телефон</label><input id="p-contact" name="contact" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 (9XX) XXX - XXXX" maxlength="19" data-phone required></div>
     <fieldset class="field"><legend>Где удобнее получить материалы</legend><div class="opts"><label><input type="radio" name="p" value="tg" checked>Telegram</label><label><input type="radio" name="p" value="max">MAX</label></div></fieldset>
-    <label class="consent"><input type="checkbox" name="c" required><span>Согласна на <a href="personal-data-consent.html" target="_blank" rel="noopener">обработку персональных данных</a> и принимаю <a href="privacy.html" target="_blank" rel="noopener">Политику обработки персональных данных</a>.</span></label>
-    <label class="consent"><input type="checkbox" name="marketing"><span>Согласна на <a href="marketing-consent.html" target="_blank" rel="noopener">рекламную рассылку</a> (необязательно).</span></label>
-    <p class="form-docs"><a href="cookies.html" target="_blank" rel="noopener">Уведомление cookie и согласие</a></p>
+    <label class="consent"><input type="checkbox" name="c" required><span>Согласна на <a href="personal-data-consent.html" data-document target="_blank" rel="noopener">обработку персональных данных</a> и принимаю <a href="privacy.html" data-document target="_blank" rel="noopener">Политику обработки персональных данных</a>.</span></label>
+    <label class="consent"><input type="checkbox" name="marketing"><span>Согласна на <a href="marketing-consent.html" data-document target="_blank" rel="noopener">рекламную рассылку</a> (необязательно).</span></label>
+    <p class="form-docs"><a href="cookies.html" data-document target="_blank" rel="noopener">Уведомление cookie и согласие</a></p>
     <p class="err" role="alert"></p>
     <button class="btn" type="submit">Продолжить регистрацию в боте</button>
   </form>
@@ -724,13 +732,19 @@ body.v-thanks .view.on{display:block}
     <div class="field"><label for="s-src">Откуда приходят клиенты</label><input id="s-src" name="src"></div>
     <div class="field"><label for="s-hold">Что в практике держится только на тебе</label><textarea id="s-hold" name="hold"></textarea></div>
     <div class="field"><label for="s-ai">Опыт с ИИ и какая помощь нужна</label><textarea id="s-ai" name="ai"></textarea></div>
-    <label class="consent"><input type="checkbox" name="c" required><span>Согласна на <a href="personal-data-consent.html" target="_blank" rel="noopener">обработку персональных данных</a> и принимаю <a href="privacy.html" target="_blank" rel="noopener">Политику обработки персональных данных</a>.</span></label>
-    <label class="consent"><input type="checkbox" name="marketing"><span>Согласна на <a href="marketing-consent.html" target="_blank" rel="noopener">рекламную рассылку</a> (необязательно).</span></label>
-    <p class="form-docs"><a href="cookies.html" target="_blank" rel="noopener">Уведомление cookie и согласие</a></p>
+    <label class="consent"><input type="checkbox" name="c" required><span>Согласна на <a href="personal-data-consent.html" data-document target="_blank" rel="noopener">обработку персональных данных</a> и принимаю <a href="privacy.html" data-document target="_blank" rel="noopener">Политику обработки персональных данных</a>.</span></label>
+    <label class="consent"><input type="checkbox" name="marketing"><span>Согласна на <a href="marketing-consent.html" data-document target="_blank" rel="noopener">рекламную рассылку</a> (необязательно).</span></label>
+    <p class="form-docs"><a href="cookies.html" data-document target="_blank" rel="noopener">Уведомление cookie и согласие</a></p>
     <p class="err" role="alert"></p>
     <button class="btn" type="submit">Отправить заявку</button>
   </form>
 </div></div>
+<div class="modal doc-modal" id="m-document" role="dialog" aria-modal="true" aria-labelledby="doc-title" aria-hidden="true">
+  <div class="doc-sheet">
+    <div class="doc-head"><h3 id="doc-title">Документ</h3><button class="doc-close" type="button" aria-label="Закрыть документ" data-doc-close>×</button></div>
+    <iframe class="doc-frame" id="doc-frame" title="Документ" sandbox="allow-same-origin"></iframe>
+  </div>
+</div>
 
 <script>
 
@@ -779,7 +793,7 @@ body.v-thanks .view.on{display:block}
       m.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])'),
       function(el){return el.offsetWidth||el.offsetHeight||el.getClientRects().length});}
   function trapFocus(e){
-    var m=document.querySelector('.modal.open'); if(!m) return;
+    var open=document.querySelectorAll('.modal.open'),m=open[open.length-1]; if(!m) return;
     if(e.key!=='Tab') return;
     var f=focusables(m); if(!f.length) return;
     var first=f[0], last=f[f.length-1];
@@ -788,13 +802,32 @@ body.v-thanks .view.on{display:block}
   }
   function openM(k){var m=document.getElementById('m-'+k);if(!m)return;lastFocus=document.activeElement;m.classList.add('open');m.removeAttribute('aria-hidden');document.body.style.overflow='hidden';setShell(true);var f=m.querySelector('input')||focusables(m)[0];if(f)setTimeout(function(){f.focus()},30);}
   function closeM(){document.querySelectorAll('.modal.open').forEach(function(m){m.classList.remove('open');m.setAttribute('aria-hidden','true')});document.body.style.overflow='';setShell(false);if(lastFocus)lastFocus.focus();}
+  var documentReturnFocus=null;
+  function openDocument(link){
+    var m=document.getElementById('m-document'),frame=document.getElementById('doc-frame'),title=link.textContent.trim();
+    documentReturnFocus=link;
+    document.getElementById('doc-title').textContent=title;
+    frame.setAttribute('title',title);
+    frame.src=link.href;
+    m.classList.add('open');m.removeAttribute('aria-hidden');
+    setTimeout(function(){m.querySelector('[data-doc-close]').focus();},30);
+  }
+  function closeDocument(){
+    var m=document.getElementById('m-document');
+    m.classList.remove('open');m.setAttribute('aria-hidden','true');
+    document.getElementById('doc-frame').src='about:blank';
+    if(documentReturnFocus)documentReturnFocus.focus();
+  }
   document.addEventListener('keydown',trapFocus);
   document.addEventListener('click',function(e){
+    var docLink=e.target.closest('[data-document]');
+    if(docLink){e.preventDefault();openDocument(docLink);return;}
+    if(e.target.closest('[data-doc-close]')||e.target.id==='m-document'){closeDocument();return;}
     var o=e.target.closest('[data-open]'); if(o){openM(o.getAttribute('data-open'));return;}
     if(e.target.closest('[data-close]')||e.target.classList.contains('modal')){closeM();return;}
     if(e.target.closest('[data-home]')){e.preventDefault();history.pushState('',document.title,location.pathname);route();}
   });
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeM();});
+  document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(document.getElementById('m-document').classList.contains('open'))closeDocument();else closeM();});
   var BOT_LINKS={tg:'https://t.me/vysshaya_liga_ai',max:'https://max.ru/id543307069896_1_bot'};
   function formatPhone(value){
     var d=value.replace(/\D/g,'');
