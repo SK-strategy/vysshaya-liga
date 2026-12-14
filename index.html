@@ -699,7 +699,7 @@ body.v-thanks .view.on{display:block}
     <div class="field"><label for="f-contact">Телефон</label><input id="f-contact" name="contact" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 (9XX) XXX - XXXX" maxlength="19" data-phone required></div>
     <fieldset class="field"><legend>Где удобнее</legend><div class="opts"><label><input type="radio" name="p" value="tg" checked>Telegram</label><label><input type="radio" name="p" value="max">MAX</label></div></fieldset>
     <label class="consent"><input type="checkbox" name="c" required><span>Согласна на <a href="personal-data-consent.html" data-document target="_blank" rel="noopener">обработку персональных данных</a> и принимаю <a href="privacy.html" data-document target="_blank" rel="noopener">Политику обработки персональных данных</a>.</span></label>
-    <label class="consent"><input type="checkbox" name="marketing"><span>Согласна на <a href="marketing-consent.html" data-document target="_blank" rel="noopener">рекламную рассылку</a> (необязательно).</span></label>
+    <label class="consent"><input type="checkbox" name="marketing" required><span>Согласна на <a href="marketing-consent.html" data-document target="_blank" rel="noopener">рекламную рассылку</a>.</span></label>
     <p class="form-docs"><a href="cookies.html" data-document target="_blank" rel="noopener">Уведомление cookie и согласие</a></p>
     <p class="err" role="alert"></p>
     <button class="btn" type="submit">Продолжить регистрацию в боте</button>
@@ -714,7 +714,7 @@ body.v-thanks .view.on{display:block}
     <div class="field"><label for="p-contact">Телефон</label><input id="p-contact" name="contact" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 (9XX) XXX - XXXX" maxlength="19" data-phone required></div>
     <fieldset class="field"><legend>Где удобнее получить материалы</legend><div class="opts"><label><input type="radio" name="p" value="tg" checked>Telegram</label><label><input type="radio" name="p" value="max">MAX</label></div></fieldset>
     <label class="consent"><input type="checkbox" name="c" required><span>Согласна на <a href="personal-data-consent.html" data-document target="_blank" rel="noopener">обработку персональных данных</a> и принимаю <a href="privacy.html" data-document target="_blank" rel="noopener">Политику обработки персональных данных</a>.</span></label>
-    <label class="consent"><input type="checkbox" name="marketing"><span>Согласна на <a href="marketing-consent.html" data-document target="_blank" rel="noopener">рекламную рассылку</a> (необязательно).</span></label>
+    <label class="consent"><input type="checkbox" name="marketing" required><span>Согласна на <a href="marketing-consent.html" data-document target="_blank" rel="noopener">рекламную рассылку</a>.</span></label>
     <p class="form-docs"><a href="cookies.html" data-document target="_blank" rel="noopener">Уведомление cookie и согласие</a></p>
     <p class="err" role="alert"></p>
     <button class="btn" type="submit">Продолжить регистрацию в боте</button>
@@ -733,7 +733,7 @@ body.v-thanks .view.on{display:block}
     <div class="field"><label for="s-hold">Что в практике держится только на тебе</label><textarea id="s-hold" name="hold"></textarea></div>
     <div class="field"><label for="s-ai">Опыт с ИИ и какая помощь нужна</label><textarea id="s-ai" name="ai"></textarea></div>
     <label class="consent"><input type="checkbox" name="c" required><span>Согласна на <a href="personal-data-consent.html" data-document target="_blank" rel="noopener">обработку персональных данных</a> и принимаю <a href="privacy.html" data-document target="_blank" rel="noopener">Политику обработки персональных данных</a>.</span></label>
-    <label class="consent"><input type="checkbox" name="marketing"><span>Согласна на <a href="marketing-consent.html" data-document target="_blank" rel="noopener">рекламную рассылку</a> (необязательно).</span></label>
+    <label class="consent"><input type="checkbox" name="marketing" required><span>Согласна на <a href="marketing-consent.html" data-document target="_blank" rel="noopener">рекламную рассылку</a>.</span></label>
     <p class="form-docs"><a href="cookies.html" data-document target="_blank" rel="noopener">Уведомление cookie и согласие</a></p>
     <p class="err" role="alert"></p>
     <button class="btn" type="submit">Отправить заявку</button>
@@ -860,6 +860,7 @@ body.v-thanks .view.on{display:block}
       if(!n){err.textContent='Укажи, как к тебе обращаться.';return;}
       if(!ok){err.textContent=isPhone?'Введи телефон в формате +7 (9XX) XXX - XXXX.':'Проверь контакт: нужен email или телефон с кодом.';return;}
       if(!f.elements.c.checked){err.textContent='Нужно согласие на обработку персональных данных.';return;}
+      if(!f.elements.marketing.checked){err.textContent='Нужно согласие на рекламную рассылку.';return;}
       var formKey=f.getAttribute('data-form');
       var platform=f.elements.p?(f.elements.p.value==='max'?'max':'tg'):'';
       function detail(name){return f.elements[name]?f.elements[name].value.trim():'';}
