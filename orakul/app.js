@@ -123,6 +123,7 @@ form.addEventListener('submit', event => {
   try {
     const index = elementIndex(birth.value);
     const profile = profiles[index];
+    byId('continue-bot').href = `https://t.me/Orakulnilova_ai?start=element_${index}`;
     renderChart('chart', profile);
     renderChart('forecast-chart', profile);
     byId('element-title').textContent = 'Потрясающе! Ваш элемент личности — ' + profile[0];
