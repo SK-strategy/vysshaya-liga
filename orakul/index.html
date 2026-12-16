@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Оракул — ваш элемент личности</title>
+<meta name="description" content="Ваш элемент личности по дате рождения, характеристика и прогноз на 2027 год.">
+<link rel="stylesheet" href="style.css">
+<script src="lunar.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<main>
+<h1>Оракул</h1>
+<p class="lead">Познакомьтесь со своим элементом личности и узнайте общие тенденции 2027 года.</p>
+<form id="birth-form">
+<label for="birth">Дата рождения</label>
+<input id="birth" type="date" min="1900-01-01" required>
+<p class="note">Дата обрабатывается на вашем устройстве.</p>
+<button type="submit">Узнать свой элемент</button>
+<p id="error" role="alert"></p>
+</form>
+<div id="result" hidden>
+<section>
+<p class="eyebrow">Знакомство с собой</p>
+<h2 id="chart-title" tabindex="-1">Так устроена карта бацзы</h2>
+<p>Полная карта состоит из восьми символов. На схеме открыт ваш элемент личности, остальные символы скрыты.</p>
+<div id="chart" class="chart" aria-label="Схема карты с одним открытым элементом"></div>
+<p class="legend"><span>◯</span> В круге — ваш элемент личности, один из восьми символов</p>
+
+<div class="chart-explanation"><h3>Один символ — начало знакомства с собой</h3><p>Сейчас вы получите характеристику выделенного элемента личности. Другие символы могут усиливать или смягчать его черты, поэтому описание может откликаться вам по-разному.</p><p>Полная карта гораздо многограннее: в традиции бацзы рассматривают все восемь символов, их сочетания и взаимодействия. Через них подробнее интерпретируют характер, отношения, профессиональные склонности и тему денег. Для прогноза также учитывают жизненные периоды и символы года.</p></div>
+</section>
+<section>
+<h2 id="element-title"></h2>
+<figure class="element-figure"><div class="art-frame"><div id="element-art" class="element-art" role="img"></div><div class="stem-badge"><span id="element-symbol" class="hero-symbol" aria-label="Ваш небесный ствол"></span><span>Ваш небесный ствол</span></div></div><figcaption id="element-caption"></figcaption></figure>
+<div id="profile"></div>
+<button id="open-forecast" type="button">Что принесёт мне 2027 год?</button>
+</section>
+<section id="forecast" hidden>
+<p class="eyebrow">Взгляд вперёд</p>
+<h2 id="forecast-title" tabindex="-1">Ваш 2027 год</h2>
+<div id="forecast-chart" class="chart" aria-label="Схема карты перед прогнозом"></div>
+<div class="year-card"><p>Символы 2027 года</p><div class="year-symbols">丁 未</div><p>Огонь Инь · Коза</p></div>
+<p class="note">Солнечный год бацзы начинается с Личунь в начале февраля, а не 1 января.</p>
+<p>Перед вами схема карты и символы года. Прогноз основан на вашем элементе личности и общих темах года. Полный индивидуальный прогноз учитывает больше элементов — сочетания всей карты и жизненные периоды.</p>
+
+<h3 id="trend-title"></h3>
+<div id="reading"></div>
+<div class="offer">
+<p class="eyebrow">Полный разбор · платная версия</p>
+<h3>Что год готовит именно вам?</h3>
+<p>Полный индивидуальный прогноз по вашей карте, подробный разбор по сферам и ваши чит-коды на удачу.</p>
+<p class="note">Информация о полном разборе появится в боте.</p>
+</div>
+<p class="note">Бацзы — традиционная система интерпретации. Описание и обзор года не гарантируют конкретных событий.</p>
+</section>
+<button id="restart" class="secondary" type="button">Ввести другую дату</button>
+</div>
+<noscript>Для расчёта включите JavaScript в браузере.</noscript>
+</main>
+
+</body>
+</html>
